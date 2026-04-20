@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Laboratorio Criptografía | IP Santo Tomás | Edición Especial Felina 🐾</title>
+    <style>
+        :root { 
+            --ipst-verde: #004a32; /* Verde exacto del IP Santo Tomás */
+            --ipst-blanco: #ffffff;
+            --ipst-gris: #f0f2f5;
+            --text-dark: #1a1a1a;
+        }
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: var(--ipst-gris); 
+            padding: 20px; 
+            color: var(--text-dark); 
+            line-height: 1.6; 
+            /* Espacio lateral para los gatos */
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Permite scroll */
+            min-height: 100vh;
+        }
+        .card { 
+            max-width: 950px; 
+            width: 100%; /* Para que se ajuste si el ancho es menor */
+            background: var(--ipst-blanco); 
+            border-radius: 8px; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1); 
+            overflow: hidden; 
+            border-top: 8px solid var(--ipst-verde); 
+            z-index: 10; /* Asegura que el contenido esté sobre el fondo si hay superposición */
+            position: relative; /* Para el posicionamiento correcto de los gatos */
+            margin-bottom: 20px; /* Espacio inferior */
+        }
+        
+        /* Encabezado IPST */
+        .header { background: var(--ipst-verde); color: var(--ipst-blanco); padding: 40px 30px; text-align: center; }
+        .header h1 { margin: 0; font-size: 2rem; font-weight: 800; letter-spacing: -0.5px; }
+        .header p { margin: 10px 0 0; font-size: 1.1rem; opacity: 0.9; text-transform: uppercase; letter-spacing: 2px; }
+
+        .content { padding: 40px; }
+        
+        /* Documentación de la Tarea */
+        .guia-tarea { background: #f8faf9; border-left: 6px solid var(--ipst-verde); padding: 25px; margin-bottom: 35px; border-radius: 4px; }
+        .guia-tarea h2 { margin-top: 0; color: var(--ipst-verde); font-size: 1.3rem; }
+        .guia-tarea p { margin-bottom: 10px; }
+
+        .section { margin-bottom: 35px; padding: 25px; border: 1px solid #e1e4e8; border-radius: 10px; transition: all 0.3s; background: white;}
+        .section:hover { border-color: var(--ipst-verde); box-shadow: 0 5px 15px rgba(0,74,50,0.05); }
+        .section h3 { margin-top: 0; color: var(--ipst-verde); font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+        
+        .descripcion-paso { font-size: 0.95rem; color: #555; background: #fff; padding: 10px 0; display: block; }
+
+        .controls { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
+        
+        /* Botones Estilo Institucional */
+        button { padding: 14px 28px; border: none; border-radius: 5px; cursor: pointer; font-weight: 700; transition: all 0.2s ease; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.5px; }
+        .btn-principal { background: var(--ipst-verde); color: white; }
+        .btn-secundario { background: #4a4a4a; color: white; }
+        button:hover { transform: translateY(-2px); filter: contrast(1.2); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        button:active { transform: translateY(0); }
+
+        textarea { width: 100%; height: 110px; margin-top: 15px; padding: 15px; box-sizing: border-box; border: 1px solid #ddd; border-radius: 6px; font-family: 'Courier New', Courier, monospace; background-color: #fcfcfc; color: #333; resize: none; }
+        textarea:focus { outline: none; border-color: var(--ipst-verde); } /* Mejora UX al enfocar */
+        .hash-box { background: #e6eeeb; padding: 15px; border-radius: 6px; font-weight: bold; margin-top: 15px; border: 1px solid var(--ipst-verde); color: var(--ipst-verde); font-family: monospace; overflow-wrap: break-word; }
+        
+        #statusAlert { display: none; margin: 20px 0; padding: 20px; background: #dff0d8; color: #3c763d; border-radius: 6px; border: 1px solid #d6e9c6; font-weight: bold; text-align: center; font-size: 1.1rem; }
+
+        /* Estilos para los Gatos Bailando */
+        .cat-container {
+            position: fixed; /* Mantiene los gatos visibles al hacer scroll */
+            top: 50%; /* Centra verticalmente */
+            transform: translateY(-50%);
+            width: 150px; /* Ancho de la columna de gatos */
+            height: auto;
+            z-index: 5; /* Detrás del contenido principal */
+        }
+        .cat-left {
+            left: 20px; /* Distancia del borde izquierdo */
+        }
+        .cat-right {
+            right: 20px; /* Distancia del borde derecho */
+        }
+        .dancing-cat {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 20px; /* Espacio entre gatos */
+        }
+        
+        /* Para asegurar que los gatos no tapen el contenido en pantallas pequeñas */
+        @media (max-width: 1300px) {
+            .cat-container {
+                display: none; /* Oculta los gatos en pantallas más estrechas */
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cat-container cat-left">
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3N5YmFnYjFvdmV6amp0NmV0Zzlsdmxpd3VrbTlsZzFvbTB6bGp6diZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/GeimqsH0TLDt4tScGw/giphy.gif" alt="Gato Bailando" class="dancing-cat">
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3N5YmFnYjFvdmV6amp0NmV0Zzlsdmxpd3VrbTlsZzFvbTB6bGp6diZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/GeimqsH0TLDt4tScGw/giphy.gif" alt="Gato Bailando" class="dancing-cat">
+     <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3N5YmFnYjFvdmV6amp0NmV0Zzlsdmxpd3VrbTlsZzFvbTB6bGp6diZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/GeimqsH0TLDt4tScGw/giphy.gif" alt="Gato Bailando" class="dancing-cat">
+</div>
+
+<div class="cat-container cat-right">
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3N5YmFnYjFvdmV6amp0NmV0Zzlsdmxpd3VrbTlsZzFvbTB6bGp6diZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/GeimqsH0TLDt4tScGw/giphy.gif" alt="Gato Bailando" class="dancing-cat">
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3N5YmFnYjFvdmV6amp0NmV0Zzlsdmxpd3VrbTlsZzFvbTB6bGp6diZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/GeimqsH0TLDt4tScGw/giphy.gif" alt="Gato Bailando" class="dancing-cat">
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3N5YmFnYjFvdmV6amp0NmV0Zzlsdmxpd3VrbTlsZzFvbTB6bGp6diZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/GeimqsH0TLDt4tScGw/giphy.gif" alt="Gato Bailando" class="dancing-cat">
+</div>
+
+<div class="card">
+    <div class="header">
+        <h1>CIBERSEGURIDAD</h1>
+        <p>Actividad 2.2: Criptografía aplicada en escenarios de ciberseguridad</p>
+    </div>
+
+    <div class="content">
+        <div class="guia-tarea">
+            <h2>Guía del Proyecto: Protección de Evidencia Digital</h2>
+            <p>Este laboratorio simula el procedimiento técnico que un equipo de <strong>Respuesta a Incidentes</strong> debe realizar para asegurar la validez de las pruebas digitales.</p>
+            <ul>
+                <li><strong>Integridad (Hash SHA-256):</strong> Garantiza que el reporte de incidente no ha sido modificado desde su creación.</li>
+                <li><strong>Confidencialidad (AES-GCM):</strong> Protege los datos sensibles (IPs, nombres, vulnerabilidades) mediante cifrado de grado militar.</li>
+                <li><strong>Control de Acceso:</strong> Implementa la gestión separada de archivos cifrados y llaves (.key).</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3>1. Análisis de Integridad (Hashing)</h3>
+            <span class="descripcion-paso">
+                <strong>¿Qué es?</strong> Es como una "huella digital" del archivo. <br>
+                <strong>Función:</strong> Al cargar un archivo, se genera un código único. Si el archivo cambia incluso en un espacio, el código será totalmente distinto.
+            </span>
+            <input type="file" id="fileInput" accept=".txt">
+            <div class="controls">
+                <button class="btn-principal" onclick="procesarArchivoParaHash()">Generar Identificador Hash</button>
+            </div>
+            <textarea id="textoOriginal" readonly placeholder="El contenido del archivo aparecerá aquí (protegido contra edición)..."></textarea>
+            <div id="hashDisplay" class="hash-box">Estado: Esperando archivo...</div>
+        </div>
+
+        <div class="section">
+            <h3>2. Cifrado de Información (Confidencialidad)</h3>
+            <span class="descripcion-paso">
+                <strong>¿Qué es?</strong> Proceso de convertir texto legible en código secreto.<br>
+                <strong>Función:</strong> Generamos una llave secreta única. El archivo resultante (.enc) no podrá ser leído por nadie que no posea la llave generada.
+            </span>
+            <div class="controls">
+                <button class="btn-principal" onclick="ejecutarCifrado()">Aplicar Cifrado AES-256</button>
+                <button class="btn-secundario" id="downEnc" style="display:none" onclick="descargarDato(datosCifradosBytes, 'evidencia.enc')">Descargar Evidencia (.enc)</button>
+                <button class="btn-secundario" id="downKey" style="display:none" onclick="descargarDato(llaveExportada, 'key.key')">Descargar Llave (.key)</button>
+            </div>
+            <textarea id="textoCifrado" readonly placeholder="Bloque de datos cifrados..."></textarea>
+        </div>
+
+        <div class="section">
+            <h3>3. Descifrado y Validación Final</h3>
+            <span class="descripcion-paso">
+                <strong>¿Qué es?</strong> La recuperación segura de la información original.<br>
+                <strong>Función:</strong> Para visualizar la evidencia, el sistema requiere cargar obligatoriamente el archivo <strong>.key</strong>. Esto asegura que la cadena de custodia no se rompa.
+            </span>
+            <input type="file" id="keyInput" accept=".key">
+            <div class="controls">
+                <button class="btn-principal" onclick="importarLlaveYDescifrar()">Validar y Descifrar</button>
+            </div>
+            <div id="statusAlert">✅ VALIDACIÓN CORRECTA: Se ha restaurado la confidencialidad de la evidencia.</div>
+            <textarea id="textoDescifrado" readonly placeholder="Texto original recuperado tras validación..."></textarea>
+        </div>
+    </div>
+</div>
+
+<script>
+    let llaveActual = null;
+    let llaveExportada = null;
+    let datosCifradosBytes = null;
+    let ivGlobal = window.crypto.getRandomValues(new Uint8Array(12));
+
+    function procesarArchivoParaHash() {
+        const file = document.getElementById('fileInput').files[0];
+        if (!file) return alert("Por favor, cargue un archivo .txt");
+
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+            const contenido = e.target.result;
+            document.getElementById('textoOriginal').value = contenido;
+            
+            const msgBuffer = new TextEncoder().encode(contenido);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+            document.getElementById('hashDisplay').innerHTML = `VALOR SHA-256: ${hashHex}`;
+        };
+        reader.readAsText(file);
+    }
+
+    async function ejecutarCifrado() {
+        const texto = document.getElementById('textoOriginal').value;
+        if (!texto) return alert("Primero complete el análisis de hash en el Paso 1");
+
+        llaveActual = await crypto.subtle.generateKey({name: "AES-GCM", length: 256}, true, ["encrypt", "decrypt"]);
+        const rawKey = await crypto.subtle.exportKey("raw", llaveActual);
+        llaveExportada = new Uint8Array(rawKey);
+
+        const encoded = new TextEncoder().encode(texto);
+        const cifradoBuffer = await crypto.subtle.encrypt({name: "AES-GCM", iv: ivGlobal}, llaveActual, encoded);
+        datosCifradosBytes = new Uint8Array(cifradoBuffer);
+
+        document.getElementById('textoCifrado').value = btoa(String.fromCharCode(...datosCifradosBytes));
+        document.getElementById('downEnc').style.display = 'inline-block';
+        document.getElementById('downKey').style.display = 'inline-block';
+    }
+
+    function descargarDato(data, fileName) {
+        const blob = new Blob([data], {type: "application/octet-stream"});
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        a.click();
+        window.URL.revokeObjectURL(url);
+    }
+
+    async function importarLlaveYDescifrar() {
+        const keyFile = document.getElementById('keyInput').files[0];
+        const b64Data = document.getElementById('textoCifrado').value;
+
+        if (!keyFile) return alert("Cargue el archivo .key para continuar");
+        if (!b64Data) return alert("No hay datos cifrados detectados");
+
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+            const keyBuffer = e.target.result;
+            try {
+                const key = await crypto.subtle.importKey("raw", keyBuffer, "AES-GCM", true, ["decrypt"]);
+                const dataToDecrypt = Uint8Array.from(atob(b64Data), c => c.charCodeAt(0));
+                const decrypted = await crypto.subtle.decrypt({name: "AES-GCM", iv: ivGlobal}, key, dataToDecrypt);
+                
+                document.getElementById('textoDescifrado').value = new TextDecoder().decode(decrypted);
+                document.getElementById('statusAlert').style.display = 'block';
+                
+                alert("Verificación exitosa: Datos descifrados.");
+
+            } catch (err) {
+                alert("Error crítico: La llave no es válida o el archivo cifrado ha sido comprometido.");
+            }
+        };
+        reader.readAsArrayBuffer(keyFile);
+    }
+</script>
+
+</body>
+</html>
